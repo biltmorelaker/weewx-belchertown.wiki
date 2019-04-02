@@ -72,6 +72,6 @@ Under each of the four **Chart group** *stanzas* is a series of lower level stan
 - **Observations to be plotted** (contained within a triple brace *stanza*`[[[xxx]]]`): these are the observations to graph in the chart. The names are case-sensitive and must match the name of the observation in the archive schema. For example outTemp or inTemp or barometer.
 - **Observation specific options**: Under the **Observations to be plotted** are specific overrides, such as color, zIndex (which determines which plotted line appears plotted on top of other lines on a multi-line graph) and name of the observation in the legend. If name is omitted, the default weewx name will be applied. For example instead of default “Outside Temperature”, you can specify just “Temperature” with the name option. 
 
-![Infographic](https://github.com/biltmorelaker/weewx-belchertown/blob/lab/assets/Graphs.org.structure.png)
+![Infographic](https://github.com/biltmorelaker/weewx-belchertown/blob/lab/assets/graphs.org.structure.png)
 
 The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully followed. If the graphs fail to load, check the syntax for errors. If worse comes to worse, delete **graphs.conf**, ensure that the graphs display with only **graphs.conf.example**. If so, create a fresh version of **graphs.conf** by copying **graphs.conf.example** and try again.
