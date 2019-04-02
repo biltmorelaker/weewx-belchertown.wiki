@@ -18,7 +18,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 <a name=quickstart></a>
 ## Quick Start ##
 
-The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that to get going with it upon installation of the skin, a set of standard graphs will automatically be generated. If you **don't** want **any** graphs generated (not sure why you'd want to do that :confused:), just add `highcharts_enabled = 0` in the \[[Belchertown]] \[[[Extras]]] *stanza* of weewx.conf.
+The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that to get going with it upon installation of the skin, a set of standard graphs will automatically be generated. If you **don't** want **any** graphs generated (not sure why you'd want to do that :confused:), just add `highcharts_enabled = 0` in the \[\[Belchertown]] \[\[\[Extras]]] *stanza* of weewx.conf.
 
 To enable changing the specific observations graphed, their order or details such as type of plot or color of the lines on the charts shown, first make a copy of **graphs.conf.example** and name it **graphs.conf**. This can be done by typing `sudo cp graphs.conf.example graphs.conf` while in the skins/Belchertown directory.
 
