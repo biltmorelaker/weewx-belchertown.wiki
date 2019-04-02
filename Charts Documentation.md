@@ -73,6 +73,6 @@ Under each of the four *stanzas* noted above is a series of stanzas for the grap
 - Under the observation are specific overrides, such as color, zIndex, name.
 - Name shows up in the chart legend. If name is omitted, the default weewx name will be applied. For example instead of default “Outside Temperature”, you can specify just “Temperature” with the name option. 
 
-![Infographic](![(https://i.imgur.com/sMY8cvz.png)] "Picture")
+![Infographic](https://github.com/biltmorelaker/weewx-belchertown/blob/lab/assets/Graphs.org.structure.png)
 
 The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully followed. If the graphs fail to load, check the syntax for errors. If worse comes to worse, delete **graphs.conf**, ensure that the graphs display with only **graphs.conf.example**. If so, create a fresh version of **graphs.conf** by copying **graphs.conf.example** and try again.
