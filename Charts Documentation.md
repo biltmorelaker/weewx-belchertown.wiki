@@ -49,29 +49,28 @@ Upon installation, **graphs.com.example** is placed in the skins/Belchertown dir
 <a name="filestructure"></a> 
 ## File Structure ##
 
-The file structure of both **graphs.conf.example** and **graphs.conf** are the same and straight-forward. Comment lines are preceded by the `#` symbol. 
+The file structure of both **graphs.conf.example** and **graphs.conf** are the same and straight-forward. Comment lines are preceded by the \# symbol. 
 
 At the beginning of the file are detailed comments outlining the chart types and options, a description of the **rainTotal** observation, some tips and tricks, and a description of the Settings options available.
 
-Next come the actual settings for the graphs on each of the four "Graphs" pages: Today (including graphs on the main web page); Week; Month; and Year. These are each located under a corresponding section *stanza* ([day], [week], [month] and [year]).
+Next come the observations and settings for each of the graphs to be plotted on the four "Graphs" pages: "Today" (including graphs plotted on the main web page); "Week"; "Month"; and "Year". The observations and settings for each page are located under their corresponding section *stanza* (\[day], \[week], \[month] and \[year]).
 
-That's it - very easy to understand! Just note that the syntax of the settings must be carefully followed. That syntax is described in the next section of this document.
+That's it - quite straightforwad! Just note that the syntax of the settings must be carefully followed. That syntax is described in the next section of this document.
 
 <a name="syntax"></a>
 ## Syntax within graphs.conf  ##
 
-The four *stanzas*: [day], [week], [month] and [year] ***must*** be present and cannot be renamed.
+Note that the four **Chart group** *stanzas* listed below \[day], \[week], \[month] and \[year] ***must*** be present and cannot be renamed.
 
-Under each of the four *stanzas* noted above is a series of stanzas for the graphs to be plotted.
+Under each of the four **Chart group** *stanzas* is a series of lower level stanzas defining the graphs to be plotted and their settings. The syntax of the file is described below:
 
 
-- Chart group: this is the name of the json file. Day, week, month and year must stay [day], [week], [month], [year]. 
-- Chart group default options: if a chart within the group do not specify an option, it’ll inherit this option.
-- Chart ID: this is for highcharts and can be anything we want. I chose chart1, chart2, chart3 for initial, but we could use “raingraph” for example. 
-- Under the chart ID are the chart-level options such as title, yAxis parameters, etc.
-- Under that are the observations in which to chart. These are case-sensitive and must match the name of the observation in the archive schema. For example outTemp and inTemp.
-- Under the observation are specific overrides, such as color, zIndex, name.
-- Name shows up in the chart legend. If name is omitted, the default weewx name will be applied. For example instead of default “Outside Temperature”, you can specify just “Temperature” with the name option. 
+- **Chart group**: as noted, the these *stanzas* \[day], \[week], \[month], \[year] must be present. They are actually the names of the json files generated to plot the graphs.
+- **Chart group level options** : if a chart within the group does not specify an option, it’ll inherit this option.
+- **Chart ID Name** (contained within a double brace *stanza*`[[xxx]]`): this is used by highcharts and can be anything we want. I recommend choosing a name that signifies the graph to plotted. In infographic below, the names "temmplt" and "humplt" are used. 
+- **Chart-level options**: Under the **Chart ID Name** are the chart-level options that define things such as graphs title, yAxis parameters, etc.
+- **Observations to be plotted** (contained within a triple brace *stanza*`[[[xxx]]]`): these are the observations to graph in the chart. The names are case-sensitive and must match the name of the observation in the archive schema. For example outTemp or inTemp or barometer.
+- **Observation specific options**: Under the **Observations to be plotted** are specific overrides, such as color, zIndex (which determines which plotted line appears plotted on top of other lines on a multi-line graph) and name of the observation in the legend. If name is omitted, the default weewx name will be applied. For example instead of default “Outside Temperature”, you can specify just “Temperature” with the name option. 
 
 ![Infographic](https://github.com/biltmorelaker/weewx-belchertown/blob/lab/assets/Graphs.org.structure.png)
 
