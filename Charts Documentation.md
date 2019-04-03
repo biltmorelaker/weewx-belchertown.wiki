@@ -11,7 +11,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [The key files used for defining plots](#keyfiles)
 - [The structure of the **graphs.com** file](#filestructure)
 - [The syntax used to define the plots displayed](#syntax)
-- Examples of plot definitions
+- [Examples of graph definitions](#examples)
 - Tips for displaying some more complicated plots
 - How to ask for help if you encounter problems
 
@@ -74,4 +74,33 @@ Under each of the four **Chart group** *stanzas* is a series of lower level stan
 
 ![Infographic](https://github.com/biltmorelaker/weewx-belchertown/blob/lab/assets/graphs.org.structure.png)
 
-The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully followed. If the graphs fail to load, check the syntax for errors. If worse comes to worse, delete **graphs.conf**, ensure that the graphs display with only **graphs.conf.example**. If so, create a fresh version of **graphs.conf** by copying **graphs.conf.example** and try again.
+The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully followed. If the graphs fail to load, check the syntax for errors and revert any errors. If worse comes to worst, delete **graphs.conf**, ensure that the graphs display with only **graphs.conf.example**. If so, create a fresh version of **graphs.conf** by copying **graphs.conf.example** and try again.
+
+<a name="examples"></a>
+## Example plot definitions ##
+### Wind Graph with scatter, area, and line plots ###
+```
+[[windplt]]
+    # The combined Wind Chart works best in this configuration
+    title = Wind Speed and Direction
+    yaxis_min = 0
+    [[[windDir]]]
+        zIndex = 1
+        yAxis = 1
+        yaxis_max = 360
+        lineWidth = 0
+        [[[[marker]]]]
+            enabled = true
+        [[[[states]]]]
+        [[[[[hover]]]]
+            lineWidthPlus = 0
+    [[[windGust]]]
+    [[[windSpeed]]]
+        type = area
+        zIndex = 2
+```
+This plot definition has three observations on one graph. the Wind gust (windGust) is plotted below the others (no zIndex specified). Wind direction (windDir) is plotted on top of Wind gust (zIndex=1) and WindSpeed is plotted on top of both (zIndex=2). 
+
+Additionally Wind direction is associated with the right vertical axis (yAxis=1). That axis has a set maximum of 360 (yxis_mas = 360). The other Wind direction settings are because it is a scatter plot without connecting ines.
+
+Wind Gust and Wind Speed are associated with the left vertical axis (no yAxis  isspecified). Wind speed is rendered as an area plot.
