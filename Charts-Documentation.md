@@ -101,6 +101,6 @@ The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully 
 ```
 This plot definition has three observations on one graph. the Wind gust (windGust) is plotted below the others (no zIndex specified). Wind direction (windDir) is plotted on top of Wind gust (zIndex=1) and WindSpeed is plotted on top of both (zIndex=2). 
 
-Additionally Wind direction is associated with the right vertical axis (yAxis=1). That axis has a set maximum of 360 (yxis_max = 360). The other Wind direction settings are because it is a scatter plot without connecting ines.
+Additionally Wind direction is associated with the right vertical axis (yAxis=1). That axis has a set maximum of 360 degrees (yxis_max = 360) which translate to N. So wind direction goes from North to North. The other Wind direction settings are needed because it is a scatter plot without connecting lines.
 
 Wind Gust and Wind Speed are associated with the left vertical axis (no yAxis  isspecified). Wind speed is rendered as an area plot.
