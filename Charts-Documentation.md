@@ -120,7 +120,7 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
 
 <a name="tips"></a>
 ## 7. Tips ##
-- ***Caution!*** The more charts you have, the slower things can become. This is especially true for graphs defined beneath the `[year]` Chart Group (graphs on the Graphs YEAR page). Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
+- ***Caution!*** The more charts you have, the slower things can become. This is especially true for graphs defined beneath the `[year]` Chart Group (graphs which are displayed on the Graphs YEAR page). Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
 The defaults in this skin have proven to be a good baseline for the number of charts and options without overwhelming your system. 
 
 - A line plot (like windSpeed) and a scatter plot (like windDir) cannot exist on the same chart and have working tooltips (the bubble that pops up). But according to this post, you can "trick" highcharts into doing almost the same thing. [https://stackoverflow.com/a/43992380/1177153](https://stackoverflow.com/a/43992380/1177153 "Line and Scatter plots on same Graph")
