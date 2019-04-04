@@ -134,6 +134,8 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
     - #91e8e1 - acqua
 
 <a name="help"></a>
+- It is possible to specify different plots (and/or plot definitions) on the Belchertown front page than those on the Today Graphs page. For instance the front page can show plots since midnight of the current day, while the Today Graphs page can show those same (or different) plots with data from the past 24 hours. To do this, fist add `highcharts_frontpage_graphgroup = frontpage` to the `[[Belchertown]] [[[Extras]]]` *stanza* in the weewx.conf file. You then add a new Chart Group section in graphs.conf call `[frontpage]`. Under this section add the graphs you want plotted on the frontpage with their associated options.
+- Similarly, a plot can be added to the Belchertown About page! To do this, first add `highcharts_aboutpage_graphgroup = aboutpage` to the `[[Belchertown]] [[[Extras]]]` *stanza* in the weewx.conf file. You can then add a new Chart Group section in graphs.conf called `[aboutpage] and add one or more plot definitions there. The Chart ID name (or names) can then be referenced in your about.inc file. 
 ## 8. What to do if you need help ##
 
 The best place to find help if you encounter problems is the Google weewx-users group ([https://groups.google.com/forum/#!forum/weewx-user](https://groups.google.com/forum/#!forum/weewx-user "Google weewx-users group")). This is the official WeeWX place to post questions and request help. The developer of the Belchertown skin is active there as are other WeeWX developers and many knowledgeable users. All are helpful to those who encounter issues with WeeWX implementations. 
