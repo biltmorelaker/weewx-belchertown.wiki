@@ -6,17 +6,17 @@ This file, **graphs.com**, is located in the **skins/Belchertown** directory and
 
 Although specifying and defining the graphs and charts displayed can seem complex at first, the good news is that even if **graphs.com** does not exist, a default set of graphs will be displayed. Editing **graphs.com**, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
 
-- [Belchertown Graphs Quick Start Guide](#quickstart)
-- [Capabilities of the new charting methodology built into Belchertown](#capabilities)
-- [The key files used for defining plots](#keyfiles)
-- [The structure of the **graphs.com** file](#filestructure)
-- [The syntax used to define the plots displayed](#syntax)
-- [Examples of graph definitions](#examples)
-- [Some Tips](#tips)
-- [How to ask for help if you encounter problems](#help)
+1. [Belchertown Graphs Quick Start Guide](#quickstart)
+2. [Capabilities of the new charting methodology built into Belchertown](#capabilities)
+3. [The key files used for defining plots](#keyfiles)
+4. [The structure of the **graphs.com** file](#filestructure)
+5. [The syntax used to define the plots displayed](#syntax)
+6. [Examples of graph definitions](#examples)
+7. [Some Tips](#tips)
+8. [How to ask for help if you encounter problems](#help)
 
 <a name=quickstart></a>
-## Quick Start ##
+## 1. Quick Start ##
 
 The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard graphs will automatically be generated. If you **don't** want **any** graphs generated (not sure why you'd want to do that :confused:), just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` *stanza* of weewx.conf.
 
@@ -27,7 +27,7 @@ The **graphs.conf.example** (and **graphs.conf** copy of it) have a number of co
 If you make a mistake changing items in the **graphs.conf** file, you may end up with ***no*** graphs being generated. In this case, if you can't locate the error causing the issue, you can always just delete the file and make a fresh copy of it from **graphs.conf.example**.
 
 <a name="capabilities"></a>
-## Capabilities ##
+## 2. Capabilities ##
 
 1. Define the timeframe for the graph so it will begin either a specific number of seconds prior to current time, or to start at the beginning of the current day, week, month or year.
 2. Choose the order of the graphs displayed.
@@ -41,14 +41,14 @@ If you make a mistake changing items in the **graphs.conf** file, you may end up
 10. Other specifications such as determining how much of a gap in data will show as a gap in the plotted line, determining which line is on top of others when multiple observations are plotted on a single graph and y-axis minimum and maximum values.
 
 <a name="keyfiles"></a>
-## Key Files ##
+## 3. Key Files ##
 
 There are 2 new files related to the new graphing capabilities of the Belchertown skin that users need to be aware of. They are **graphs.conf.example** and **graphs.conf**. Both are located in the Belchertown skins directory. This is typically /etc/weewx/skins/Belchertown in Linux systems where WeeWX was installed using a package via DEB or RPM. For implementations of WeeWX that used setup.py, the files are located in /home/weewx/skins/Belchertown.
 
 Upon installation, **graphs.com.example** is placed in the skins/Belchertown directory. **graphs.conf** does not exist until the user creates it in order to specify changes to the default graphs which are displayed. It is easiest to make a copy of copy of **graphs.conf.example** and name it **graphs.conf** (*e.g.* by typing `sudo cp graphs.conf.example graphs.conf`) while in the skins/Belchertown directory. *Note: If the* ***graphs.conf*** *file is not present in the skins/Belchertown directory, the default graphs defined in **graphs.conf.example** are displayed on the Belchertown web pages.*
 
 <a name="filestructure"></a> 
-## File Structure ##
+## 4. File Structure ##
 
 The file structure of both **graphs.conf.example** and **graphs.conf** are the same and straight-forward. Comment lines are preceded by the \# symbol. 
 
@@ -59,7 +59,7 @@ Next come the observations and their settings for each of the graphs to be plott
 That's it - pretty clear-cut! Just note that the syntax of the settings must be carefully followed. That syntax is described in the next section of this document.
 
 <a name="syntax"></a>
-## Syntax within graphs.conf  ##
+## 5. Syntax within graphs.conf  ##
 
 - First are some global default settings including the aggregate_type. Aggregate_type determines if the observation data is averaged (avg), listed as the maximum value (max), minimum value (min) or summed (sum) over the aggregate_interval. Next are the default plot line colors - 10 of them. *Note, the colors are chosen so that they show well whether the skin is in light mode or dark mode.* So if you choose to set a particular color for a plot line on a graph (instead of letting Highcharts choose it for you), you should consider using one of the 10 defaults listed.
 
@@ -119,7 +119,7 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
 ![Wind Rose](https://github.com/biltmorelaker/weewx-belchertown/blob/lab/assets/windrose.png)
 
 <a name="tips"></a>
-## Tips ##
+## 6. Tips ##
 - A line plot (like windSpeed) and a scatter plot (like windDir) cannot exist on the same chart and have working tooltips (the bubble that pops up). But according to this post, you can "trick" highcharts into doing almost the same thing. [https://stackoverflow.com/a/43992380/1177153](https://stackoverflow.com/a/43992380/1177153 "Line and Scatter plots on same Graph")
 - When you specify a color for an observation, try choosing a color from this list first. They tend to look good both in light mode and in dark mode. They are the default colors if you allow the skin to choose the colors. *Note*: Color names are mine and not official.
     - #268bd2 - blue
@@ -134,7 +134,7 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
     - #91e8e1 - acqua
 
 <a name="help"></a>
-## What to do if you need help ##
+## 7. What to do if you need help ##
 
 The best place to find help if you encounter problems is the Google weewx-users group ([https://groups.google.com/forum/#!forum/weewx-user](https://groups.google.com/forum/#!forum/weewx-user "Google weewx-users group")). This is the official WeeWX place to post questions and request help. The developer of the Belchertown skin is active there as are other WeeWX developers and many knowledgeable users. All are helpful to those who encounter issues with WeeWX implementations. 
 If your issue is caused by a bug you find in the Belchertown skin, or you have a feature request, you can open an Issue on the poblabs/weewx-belchertown GitHub repository ([https://github.com/poblabs/weewx-belchertown/issues](https://github.com/poblabs/weewx-belchertown/issues "poblabs weewx-belchertown issues")). If you are testing release candidates of the Belchertown skin, this is probably the best place to note any problems or bugs you encounter.
