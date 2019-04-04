@@ -135,3 +135,6 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
 
 <a name="help"></a>
 ## What to do if you need help ##
+
+The best place to find help if you encounter problems is the Google weewx-users group ([https://groups.google.com/forum/#!forum/weewx-user](https://groups.google.com/forum/#!forum/weewx-user "Google weewx-users group")). This is the official WeeWX place to post questions and request help. The developer of the Belchertown skin is active there as are other WeeWX developers and many knowledgeable users. All are helpful to those who encounter issues with WeeWX implementations. 
+If your issue is caused by a bug you find in the Belchertown skin, or you have a feature request, you can open an Issue on the poblabs/weewx-belchertown GitHub repository ([https://github.com/poblabs/weewx-belchertown/issues](https://github.com/poblabs/weewx-belchertown/issues "poblabs weewx-belchertown issues")). If you are testing release candidates of the Belchertown skin, this is probably the best place to note any problems or bugs you encounter.
