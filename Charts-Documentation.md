@@ -1,12 +1,12 @@
 # Belchertown Charts #
 ## Introduction ##
-A new methodology for defining and displaying charts has been implemented starting with Version 1.0 of the Belchertown WeeWX skin. This capability provides significantly increased flexibility. To achieve this flexibility and still allow customization to be retained across version upgrades, a new file will be used to define the graphs displayed on the web pages output by the Belchertown.
+A new methodology for defining and displaying charts has been implemented starting with Version 1.0 of the Belchertown WeeWX skin. This capability provides significantly increased flexibility. To achieve this flexibility and still allow customization to be retained across version upgrades, a new file is being used to define the graphs displayed on the web pages output by the Belchertown skin.
 
-This file, **graphs.com**, will be located in the **skins/Belchertown** directory and can be modified to define the graphs and charts displayed on the **main** web page as well as the *Today*, *Week*, *Month* and *Year* **"Graphs"** pages.
+This file, **graphs.com**, is located in the **skins/Belchertown** directory and can be modified to define the graphs and charts displayed on the **main** web page as well as the *Today*, *Week*, *Month* and *Year* **"Graphs"** pages.
 
-Although specifying and defining the graphs and charts displayed can seem complex at first, the good news is that even if **graphs.com** does not exist, a default set of graphs will be displayed. Editing **graphs.com**, though, will allow you to define the charts shown, their order and their appearance. The following sections of this document will describe:
+Although specifying and defining the graphs and charts displayed can seem complex at first, the good news is that even if **graphs.com** does not exist, a default set of graphs will be displayed. Editing **graphs.com**, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
 
-- [Belchertown Graphics Quick Start Guide](#quickstart)
+- [Belchertown Graphs Quick Start Guide](#quickstart)
 - [Capabilities of the new charting methodology built into Belchertown](#capabilities)
 - [The key files used for defining plots](#keyfiles)
 - [The structure of the **graphs.com** file](#filestructure)
@@ -18,13 +18,13 @@ Although specifying and defining the graphs and charts displayed can seem comple
 <a name=quickstart></a>
 ## Quick Start ##
 
-The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that to get going with it upon installation of the skin, a set of standard graphs will automatically be generated. If you **don't** want **any** graphs generated (not sure why you'd want to do that :confused:), just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` *stanza* of weewx.conf.
+The Belchertown skin charting system is extremely powerful and flexible. However it is set up so that upon installation of the skin, a set of standard graphs will automatically be generated. If you **don't** want **any** graphs generated (not sure why you'd want to do that :confused:), just add `highcharts_enabled = 0` in the `[[Belchertown]] [[[Extras]]]` *stanza* of weewx.conf.
 
 To enable changing the specific observations graphed, their order or details such as type of plot or color of the lines on the charts shown, first make a copy of **graphs.conf.example** and name it **graphs.conf**. This can be done by typing `sudo cp graphs.conf.example graphs.conf` while in the skins/Belchertown directory.
 
-The **graphs.conf.example** (and **graphs.conf** copy of it) have a series of comments at the beginning of the file describing the layout and structure of the file, as well as some of the options you can specify within it.
+The **graphs.conf.example** (and **graphs.conf** copy of it) have a number of comments at the beginning of the file describing the layout and structure of the file, as well as some of the options you can specify within it.
 
-If you make a mistake changing items in the **graphs.conf** file, you may end up with no graphs being generated. In this case, you can always just delete the file and make a fresh copy of it from **graphs.conf.example**.
+If you make a mistake changing items in the **graphs.conf** file, you may end up with ***no*** graphs being generated. In this case, if you can't locate the error causing the issue, you can always just delete the file and make a fresh copy of it from **graphs.conf.example**.
 
 <a name="capabilities"></a>
 ## Capabilities ##
@@ -38,13 +38,14 @@ If you make a mistake changing items in the **graphs.conf** file, you may end up
 7. Specify the color of the plotted observation.
 8. Specify which y-axis (left or right) is associated with the plotted observation.
 9. Display a special radial wind rose plot that shows the percentage of time  wind was blowing from each of sixteen directions over the plot's duration.
+10. Other specifications such as determining how much of a gap in data will show as a gap in the plotted line, determining which line is on top of others when multiple observations are plotted on a single graph and y-axis minimum and maximum values.
 
 <a name="keyfiles"></a>
 ## Key Files ##
 
 There are 2 new files related to the new graphing capabilities of the Belchertown skin that users need to be aware of. They are **graphs.conf.example** and **graphs.conf**. Both are located in the Belchertown skins directory. This is typically /etc/weewx/skins/Belchertown in Linux systems where WeeWX was installed using a package via DEB or RPM. For implementations of WeeWX that used setup.py, the files are located in /home/weewx/skins/Belchertown.
 
-Upon installation, **graphs.com.example** is placed in the skins/Belchertown directory. **graphs.conf** does not exist until the user creates it in order to specify changes to the default graphs which are displayed. It is easiest to make a copy of copy of **graphs.conf.example** and name it **graphs.conf** (*e.g.* by typing `sudo cp graphs.conf.example graphs.conf`) while in the skins/Belchertown directory. *Note: If **graphs.conf** does not exist, the default graphs defined in **graphs.conf.example** are displayed on the Belchertown web pages.*
+Upon installation, **graphs.com.example** is placed in the skins/Belchertown directory. **graphs.conf** does not exist until the user creates it in order to specify changes to the default graphs which are displayed. It is easiest to make a copy of copy of **graphs.conf.example** and name it **graphs.conf** (*e.g.* by typing `sudo cp graphs.conf.example graphs.conf`) while in the skins/Belchertown directory. *Note: If the* ***graphs.conf*** *file is not present in the skins/Belchertown directory, the default graphs defined in **graphs.conf.example** are displayed on the Belchertown web pages.*
 
 <a name="filestructure"></a> 
 ## File Structure ##
@@ -53,23 +54,24 @@ The file structure of both **graphs.conf.example** and **graphs.conf** are the s
 
 At the beginning of the file are detailed comments outlining the chart types and options, a description of the **rainTotal** observation, some tips and tricks, and a description of the Settings options available.
 
-Next come the observations and settings for each of the graphs to be plotted on the four "Graphs" pages: "Today" (including graphs plotted on the main web page); "Week"; "Month"; and "Year". The observations and settings for each page are located under their corresponding section *stanza* (\[day], \[week], \[month] and \[year]).
+Next come the observations and their settings for each of the graphs to be plotted on the four "Graphs" pages: "Today" (including graphs plotted on the main web page); "Week"; "Month"; and "Year". The observations and settings for each page are located under their corresponding section *stanza* (\[day], \[week], \[month] and \[year]).
 
-That's it - quite straightforwad! Just note that the syntax of the settings must be carefully followed. That syntax is described in the next section of this document.
+That's it - pretty clear-cut! Just note that the syntax of the settings must be carefully followed. That syntax is described in the next section of this document.
 
 <a name="syntax"></a>
 ## Syntax within graphs.conf  ##
 
-Note that the four **Chart group** *stanzas* listed below \[day], \[week], \[month] and \[year] ***must*** be present and cannot be renamed.
+- First are some global default settings including the aggregate_type, which determines if the observation data is averaged or listed as the maximum value captured over the aggregate_interval. Next are the default plot line colors - 10 of them. *Note, the colors are chosen so that they show well whether the skin is in light mode or dark mode.* So if you choose to set a particular color for a plot line on a graph (instead of letting Highcharts choose it for you), you should consider using one of the 10 defaults listed.
 
+- Next are each of the four **Chart group** *stanzas* listed below \[day], \[week], \[month] and \[year]. These  ***must*** be present and cannot be renamed.
 Under each of the four **Chart group** *stanzas* is a series of lower level stanzas defining the graphs to be plotted and their settings. The syntax of the file is described below:
 
 
-- **Chart group**: as noted, the these *stanzas* \[day], \[week], \[month], \[year] must be present. They are actually the names of the json files generated to plot the graphs.
-- **Chart group level options** : if a chart within the group does not specify an option, it’ll inherit this option.
-- **Chart ID Name** (contained within a double brace *stanza*`[[xxx]]`): this is used by highcharts and can be anything we want. I recommend choosing a name that signifies the graph to plotted. In infographic below, the names "temmplt" and "humplt" are used. 
-- **Chart-level options**: Under the **Chart ID Name** are the chart-level options that define things such as graphs title, yAxis parameters, etc.
-- **Observations to be plotted** (contained within a triple brace *stanza*`[[[xxx]]]`): these are the observations to graph in the chart. The names are case-sensitive and must match the name of the observation in the archive schema. For example outTemp or inTemp or barometer.
+- **Chart group**: as noted above, these *stanzas* \[day], \[week], \[month], \[year] must be present. They are actually the names of the json files generated to plot the graphs.
+- **Chart group level options** : if a chart within the group does not specify an option, it’ll inherit this option. As described above, the default options generally will include the time_length covered by the graph and the gapsize which determines how long a period of missing observation data results in a gap in the plotted line.
+- **Chart ID Name** (contained within a double brace *stanza*`[[xxx]]`): this is used by highcharts and can be anything we want. I recommend choosing a name that signifies the graph to plotted. In the infographic below, the names "temmplt" and "humplt" are used for denote "temperature plot" and "humidity plot". But any names could have been used. 
+- **Chart-level options**: Under the **Chart ID Name** are the chart-level options that define things such as the graph's title, yAxis parameters, etc.
+- **Observations to be plotted** (contained within a triple brace *stanza*`[[[xxx]]]`): these are the observations to graph in the chart. The names are case-sensitive and must match the name of the observation in the archive schema. For example *outTemp* or *inTemp* or *barometer*.
 - **Observation specific options**: Under the **Observations to be plotted** are specific overrides, such as color, zIndex (which determines which plotted line appears plotted on top of other lines on a multi-line graph) and name of the observation in the legend. If name is omitted, the default weewx name will be applied. For example instead of default “Outside Temperature”, you can specify just “Temperature” with the name option. 
 
 ![Infographic](https://github.com/biltmorelaker/weewx-belchertown/blob/lab/assets/graphs.org.structure.png)
