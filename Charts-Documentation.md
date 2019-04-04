@@ -13,7 +13,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [The syntax used to define the plots displayed](#syntax)
 - [Examples of graph definitions](#examples)
 - [Some Tips](#tips)
-- How to ask for help if you encounter problems
+- [How to ask for help if you encounter problems](#help)
 
 <a name=quickstart></a>
 ## Quick Start ##
@@ -61,7 +61,7 @@ That's it - pretty clear-cut! Just note that the syntax of the settings must be 
 <a name="syntax"></a>
 ## Syntax within graphs.conf  ##
 
-- First are some global default settings including the aggregate_type, which determines if the observation data is averaged or listed as the maximum value captured over the aggregate_interval. Next are the default plot line colors - 10 of them. *Note, the colors are chosen so that they show well whether the skin is in light mode or dark mode.* So if you choose to set a particular color for a plot line on a graph (instead of letting Highcharts choose it for you), you should consider using one of the 10 defaults listed.
+- First are some global default settings including the aggregate_type. Aggregate_type determines if the observation data is averaged (avg), listed as the maximum value (max), minimum value (min) or summed (sum) over the aggregate_interval. Next are the default plot line colors - 10 of them. *Note, the colors are chosen so that they show well whether the skin is in light mode or dark mode.* So if you choose to set a particular color for a plot line on a graph (instead of letting Highcharts choose it for you), you should consider using one of the 10 defaults listed.
 
 - Next are each of the four **Chart group** *stanzas* listed below \[day], \[week], \[month] and \[year]. These  ***must*** be present and cannot be renamed.
 Under each of the four **Chart group** *stanzas* is a series of lower level stanzas defining the graphs to be plotted and their settings. The syntax of the file is described below:
@@ -101,7 +101,7 @@ The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully 
     [[[windSpeed]]]
         type = area
 ```
-This plot definition has three observations on one graph. the Wind gust (windGust) is plotted below the others (no zIndex specified). Wind direction (windDir) is plotted on top of Wind gust (zIndex=1) and WindSpeed is plotted on top of both (zIndex=2). 
+This plot definition has three observations on one graph. the Wind Speed (windSpeed) is plotted below the others (no zIndex specified). Wind Gust (windGust) is plotted on top of Wind Speed (zIndex=1) and Wind Direction is plotted on top of both (zIndex=2). 
 
 Additionally Wind direction is associated with the right vertical axis (yAxis=1). That axis has a set maximum of 360 degrees (yaxis_max = 360) which translate to N. So wind direction goes from North through all directions and returning to North. The other Wind direction settings are needed because it is a scatter plot without connecting lines.
 
@@ -115,7 +115,7 @@ Here's an example of how the plot specified by the settings above looks:
     [[[windRose]]]
 ```
 A Wind Rose is a special graph that displays wind speed and direction over the period of time chosen. As you see above it only needs a title and the observation type `[[[windRose]]]`.
- A Wind Rose is displayed as a polar chart with wedges designating the wind direction around the compass. The length and color of the wedges determines the percentage of time each range of the wind speeds was blowing from a specific direction. Hovering the mouse over the Wind Rose will display the data. This is an example Wind Rose with the mouse being hovered over the NNE direction to show the details of wind from that direction.
+ A Wind Rose is displayed as a polar chart with wedges designating the wind direction around the compass. The length and color of the wedges represent the percentage of time each range of the wind speeds was blowing from a specific direction. Hovering the mouse over the Wind Rose will display the data. This is an example Wind Rose with the mouse being hovered over the NNE direction to show the details of wind from that direction.
 ![Wind Rose](https://github.com/biltmorelaker/weewx-belchertown/blob/lab/assets/windrose.png)
 
 <a name="tips"></a>
@@ -132,3 +132,6 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
     - #8085e8 - purple-blue
     - #8d4653 - brick
     - #91e8e1 - acqua
+
+<a name="help"></a>
+## What to do if you need help ##
