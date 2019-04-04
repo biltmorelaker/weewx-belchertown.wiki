@@ -87,19 +87,19 @@ The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully 
     title = Wind Speed and Direction
     yaxis_min = 0
     [[[windDir]]]
-        zIndex = 1
+        zIndex = 2
         yAxis = 1
         yaxis_max = 360
         lineWidth = 0
         [[[[marker]]]]
             enabled = true
         [[[[states]]]]
-        [[[[[hover]]]]
-            lineWidthPlus = 0
+            [[[[[hover]]]]]
+                    lineWidthPlus = 0
     [[[windGust]]]
+        zIndex = 1
     [[[windSpeed]]]
         type = area
-        zIndex = 2
 ```
 This plot definition has three observations on one graph. the Wind gust (windGust) is plotted below the others (no zIndex specified). Wind direction (windDir) is plotted on top of Wind gust (zIndex=1) and WindSpeed is plotted on top of both (zIndex=2). 
 
