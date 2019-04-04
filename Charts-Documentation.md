@@ -106,3 +106,7 @@ This plot definition has three observations on one graph. the Wind gust (windGus
 Additionally Wind direction is associated with the right vertical axis (yAxis=1). That axis has a set maximum of 360 degrees (yaxis_max = 360) which translate to N. So wind direction goes from North through all directions and returning to North. The other Wind direction settings are needed because it is a scatter plot without connecting lines.
 
 Wind Gust and Wind Speed are associated with the left vertical axis (no yAxis is specified). Wind speed is rendered as an area plot.
+Here's an example of how the plot specified by the settings above looks:
+![Wind Plot](https://github.com/biltmorelaker/weewx-belchertown/blob/lab/assets/windplot.png)
+### Wind Rose ###
+A Wind Rose is a special graph the displays
