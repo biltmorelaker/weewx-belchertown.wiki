@@ -79,7 +79,7 @@ Under each of the four **Chart group** *stanzas* is a series of lower level stan
 The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully followed. If the graphs fail to load, check the syntax for errors and revert any errors. If worse comes to worst, delete **graphs.conf**, ensure that the graphs display with only **graphs.conf.example**. If so, create a fresh version of **graphs.conf** by copying **graphs.conf.example** and try again.
 
 <a name="examples"></a>
-## Example plot definitions ##
+## 6. Example plot definitions ##
 ### Wind Graph with scatter, area, and line plots ###
 ```
 [[windplt]]
@@ -119,7 +119,7 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
 ![Wind Rose](https://github.com/biltmorelaker/weewx-belchertown/blob/lab/assets/windrose.png)
 
 <a name="tips"></a>
-## 6. Tips ##
+## 7. Tips ##
 - A line plot (like windSpeed) and a scatter plot (like windDir) cannot exist on the same chart and have working tooltips (the bubble that pops up). But according to this post, you can "trick" highcharts into doing almost the same thing. [https://stackoverflow.com/a/43992380/1177153](https://stackoverflow.com/a/43992380/1177153 "Line and Scatter plots on same Graph")
 - When you specify a color for an observation, try choosing a color from this list first. They tend to look good both in light mode and in dark mode. They are the default colors if you allow the skin to choose the colors. *Note*: Color names are mine and not official.
     - #268bd2 - blue
@@ -134,7 +134,7 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
     - #91e8e1 - acqua
 
 <a name="help"></a>
-## 7. What to do if you need help ##
+## 8. What to do if you need help ##
 
 The best place to find help if you encounter problems is the Google weewx-users group ([https://groups.google.com/forum/#!forum/weewx-user](https://groups.google.com/forum/#!forum/weewx-user "Google weewx-users group")). This is the official WeeWX place to post questions and request help. The developer of the Belchertown skin is active there as are other WeeWX developers and many knowledgeable users. All are helpful to those who encounter issues with WeeWX implementations. 
 If your issue is caused by a bug you find in the Belchertown skin, or you have a feature request, you can open an Issue on the poblabs/weewx-belchertown GitHub repository ([https://github.com/poblabs/weewx-belchertown/issues](https://github.com/poblabs/weewx-belchertown/issues "poblabs weewx-belchertown issues")). If you are testing release candidates of the Belchertown skin, this is probably the best place to note any problems or bugs you encounter.
