@@ -12,7 +12,7 @@ Although specifying and defining the graphs and charts displayed can seem comple
 - [The structure of the **graphs.com** file](#filestructure)
 - [The syntax used to define the plots displayed](#syntax)
 - [Examples of graph definitions](#examples)
-- Tips for displaying some more complicated plots
+- [Some Tips](#tips)
 - How to ask for help if you encounter problems
 
 <a name=quickstart></a>
@@ -117,3 +117,18 @@ Here's an example of how the plot specified by the settings above looks:
 A Wind Rose is a special graph that displays wind speed and direction over the period of time chosen. As you see above it only needs a title and the observation type `[[[windRose]]]`.
  A Wind Rose is displayed as a polar chart with wedges designating the wind direction around the compass. The length and color of the wedges determines the percentage of time each range of the wind speeds was blowing from a specific direction. Hovering the mouse over the Wind Rose will display the data. This is an example Wind Rose with the mouse being hovered over the NNE direction to show the details of wind from that direction.
 ![Wind Rose](https://github.com/biltmorelaker/weewx-belchertown/blob/lab/assets/windrose.png)
+
+<a name="tips"></a>
+## Tips ##
+- A line plot (like windSpeed) and a scatter plot (like windDir) cannot exist on the same chart and have working tooltips (the bubble that pops up). But according to this post, you can "trick" highcharts into doing almost the same thing. [https://stackoverflow.com/a/43992380/1177153](https://stackoverflow.com/a/43992380/1177153 "Line and Scatter plots on same Graph")
+- Remember to try plotting with colors from this list first. They tend to look good and are the default colors if you allow the skin to choose the colors. *Note*: Color names are mine and not official.
+    - #268bd2 - blue
+    - #90ed7d - light green
+    - #f7a35c - tan brown
+    - #d33682 = magenta
+    - #8085e9 = light purple
+    - #e4d354 = yellow-green
+    - #f15c80 = pink
+    - #8085e8 = purple-blue
+    - #8d4653 = brick
+    - #91e8e1 = acqua
