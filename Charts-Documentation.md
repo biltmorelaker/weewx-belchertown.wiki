@@ -121,14 +121,14 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
 <a name="tips"></a>
 ## Tips ##
 - A line plot (like windSpeed) and a scatter plot (like windDir) cannot exist on the same chart and have working tooltips (the bubble that pops up). But according to this post, you can "trick" highcharts into doing almost the same thing. [https://stackoverflow.com/a/43992380/1177153](https://stackoverflow.com/a/43992380/1177153 "Line and Scatter plots on same Graph")
-- Remember to try plotting with colors from this list first. They tend to look good and are the default colors if you allow the skin to choose the colors. *Note*: Color names are mine and not official.
+- When you specify a color for an observation, try choosing a color from this list first. They tend to look good both in light mode and in dark mode. They are the default colors if you allow the skin to choose the colors. *Note*: Color names are mine and not official.
     - #268bd2 - blue
     - #90ed7d - light green
-    - #f7a35c - tan brown
-    - #d33682 = magenta
-    - #8085e9 = light purple
-    - #e4d354 = yellow-green
-    - #f15c80 = pink
-    - #8085e8 = purple-blue
-    - #8d4653 = brick
-    - #91e8e1 = acqua
+    - #f7a35c - tan-brown
+    - #d33682 - magenta
+    - #8085e9 - light purple
+    - #e4d354 - yellow-green
+    - #f15c80 - pink
+    - #8085e8 - purple-blue
+    - #8d4653 - brick
+    - #91e8e1 - acqua
