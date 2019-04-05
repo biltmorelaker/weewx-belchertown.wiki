@@ -2,9 +2,9 @@
 ## Introduction ##
 A new methodology for defining and displaying charts has been implemented starting with Version 1.0 of the Belchertown WeeWX skin. This capability provides significantly increased flexibility in decided what graphs to display and to customized them. To achieve this flexibility and still allow settings to be retained across version upgrades, a new file is being used to define the graphs displayed on the web pages output by the Belchertown skin.
 
-This file, **graphs.com**, is located in the **skins/Belchertown** directory and can be modified to define the graphs and charts displayed on the **main** web page as well as the *Today*, *Week*, *Month* and *Year* **"Graphs"** pages.
+This file, **graphs.conf**, is located in the **skins/Belchertown** directory and can be modified to define the graphs and charts displayed on the **main** web page as well as the *Today*, *Week*, *Month* and *Year* **"Graphs"** pages.
 
-Although specifying and defining the graphs and charts displayed can seem complex at first, the good news is that even if **graphs.com** does not exist, a default set of graphs will be displayed. Editing **graphs.com**, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
+Although specifying and defining the graphs and charts displayed can seem complex at first, the good news is that even if **graphs.conf** does not exist, a default set of graphs will be displayed. Editing **graphs.conf**, though, will allow you to define the charts shown, their order, and their appearance. The following sections of this document will describe:
 
 1. [Belchertown Graphs Quick Start Guide](#quickstart)
 2. [Capabilities of the new charting methodology built into Belchertown](#capabilities)
@@ -45,7 +45,7 @@ If you make a mistake changing items in the **graphs.conf** file, you may end up
 
 There are 2 new files related to the new graphing capabilities of the Belchertown skin that users need to be aware of. They are **graphs.conf.example** and **graphs.conf**. Both are located in the Belchertown skins directory. This is typically /etc/weewx/skins/Belchertown in Linux systems where WeeWX was installed using a package via DEB or RPM. For implementations of WeeWX that used setup.py, the files are located in /home/weewx/skins/Belchertown.
 
-Upon installation, **graphs.com.example** is placed in the skins/Belchertown directory. **graphs.conf** does not exist until the user creates it in order to specify changes to the default graphs which are displayed. It is easiest to make a copy of copy of **graphs.conf.example** and name it **graphs.conf** (*e.g.* by typing `sudo cp graphs.conf.example graphs.conf`) while in the skins/Belchertown directory. *Note: If the* ***graphs.conf*** *file is not present in the skins/Belchertown directory, the default graphs defined in **graphs.conf.example** are displayed on the Belchertown web pages.*
+Upon installation, **graphs.conf.example** is placed in the skins/Belchertown directory. **graphs.conf** does not exist until the user creates it in order to specify changes to the default graphs which are displayed. It is easiest to make a copy of **graphs.conf.example** and name it **graphs.conf** (*e.g.* by typing `sudo cp graphs.conf.example graphs.conf`) while in the skins/Belchertown directory. *Note: If the* ***graphs.conf*** *file is not present in the skins/Belchertown directory, the default graphs defined in **graphs.conf.example** are displayed on the Belchertown web pages.*
 
 <a name="filestructure"></a> 
 ## 4. File Structure ##
@@ -101,9 +101,9 @@ The syntax of the *stanzas* within **graphs.conf** file ***must*** be carefully 
     [[[windSpeed]]]
         type = area
 ```
-This plot definition has three observations on one graph. the Wind Speed (windSpeed) is plotted below the others (no zIndex specified). Wind Gust (windGust) is plotted on top of Wind Speed (zIndex=1) and Wind Direction is plotted on top of both (zIndex=2). 
+This plot definition has three observations on one graph. the Wind Speed (`windSpeed`) is plotted below the others (no zIndex specified). Wind Gust (`windGust`) is plotted on top of Wind Speed (`zIndex=1`) and Wind Direction is plotted on top of both (`zIndex=2`). 
 
-Additionally Wind direction is associated with the right vertical axis (yAxis=1). That axis has a set maximum of 360 degrees (yaxis_max = 360) which translate to N. So wind direction goes from North through all directions and returning to North. The other Wind direction settings are needed because it is a scatter plot without connecting lines.
+Additionally Wind direction is associated with the right vertical axis (`yAxis=1`). That axis has a set maximum of 360 degrees (`yaxis_max = 360`) which translate to N. So wind direction goes from North through all directions and returning to North. The other Wind direction settings are needed because it is a scatter plot without connecting lines.
 
 Wind Gust and Wind Speed are associated with the left vertical axis (no yAxis is specified). Wind speed is rendered as an area plot.
 Here's an example of how the plot specified by the settings above looks:
@@ -123,7 +123,8 @@ A Wind Rose is a special graph that displays wind speed and direction over the p
 - ***Caution!*** The more charts you have, the slower things can become. This is especially true for graphs defined beneath the `[year]` Chart Group (graphs which are displayed on the Graphs YEAR page). Charts are interactive and have to be generated from the database on every archive interval. This could result in large file sizes that are generated, and that your website visitors have to download. You're welcome to customize as many charts as you want, but be warned things could slow down if you do too much!
 The defaults in this skin have proven to be a good baseline for the number of charts and options without overwhelming your system. 
 
-- A line plot (like windSpeed) and a scatter plot (like windDir) cannot exist on the same chart and have working tooltips (the bubble that pops up). But according to this post, you can "trick" highcharts into doing almost the same thing. [https://stackoverflow.com/a/43992380/1177153](https://stackoverflow.com/a/43992380/1177153 "Line and Scatter plots on same Graph")
+- A line plot (like `windSpeed`) and a scatter plot (like `windDir`) cannot exist on the same chart and have working tooltips (the bubble that pops up). But according to this post, you can "trick" highcharts into doing almost the same thing. [https://stackoverflow.com/a/43992380/1177153](https://stackoverflow.com/a/43992380/1177153 "Line and Scatter plots on same Graph"). However the graph which has `windSpeed` and `windDir` inside **graphs.conf.example** utilize line charts. The line chart for `windDir` has the line width removed, so it appears as a scatter chart. I have been referring to this trick as a `line-as-scatter`. 
+
 - When you specify a color for an observation, try choosing a color from this list first. They tend to look good both in light mode and in dark mode. They are the default colors if you allow the skin to choose the colors. *Note*: Color names are mine and not official.
     - #268bd2 - blue
     - #90ed7d - light green
@@ -134,14 +135,15 @@ The defaults in this skin have proven to be a good baseline for the number of ch
     - #f15c80 - pink
     - #8085e8 - purple-blue
     - #8d4653 - brick
-    - #91e8e1 - acqua
+    - #91e8e1 - aqua
 
 - Special rainTotal Observation Type:
 The built in "rain" observation actually counts "bucket tips". The chart generated for this observation will show when the bucket tipped and that's all.
-Using the special built in "rainTotal" observation - unique to Belchertown - will increment those bucket tips across the timespan, showing you the total rain for that timespan.
+Using the special built in "rainTotal" observation - unique to Belchertown - will increment those bucket tips across the graph's time period, showing you the total rain for that time period.
 
-- It is possible to specify different plots (and/or plot definitions) on the Belchertown front page than those on the Today Graphs page. For instance the front page can show plots since midnight of the current day, while the Today Graphs page can show those same (or different) plots with data from the past 24 hours. To do this, fist add `highcharts_frontpage_graphgroup = frontpage` to the `[[Belchertown]] [[[Extras]]]` *stanza* in the weewx.conf file. You then add a new Chart Group section in graphs.conf called `[frontpage]`. Under this section add the graphs you want plotted on the frontpage with their associated options.
-- Similarly to the above, a plot can be added to the Belchertown About page! To do this, first add `highcharts_aboutpage_graphgroup = aboutpage` to the `[[Belchertown]] [[[Extras]]]` *stanza* in the weewx.conf file. You can then add a new Chart Group section in graphs.conf called `[aboutpage]` and add one or more plot definitions there. The Chart ID name (or names) can then be referenced in your about.inc file. An example can be seen at [https://belchertownweather.com/about/](https://belchertownweather.com/about/ "Belchertown Weather About page")
+- It is possible to specify different plots (and/or plot definitions) on the Belchertown front page than those on the Today Graphs page. For instance the front page can show plots since midnight of the current day, while the Today Graphs page can show those same (or different) plots with data from the past 24 hours. To do this, first add `highcharts_frontpage_graphgroup = frontpage` to the `[[Belchertown]] [[[Extras]]]` *stanza* in the weewx.conf file. You then add a new Chart Group section in **graphs.conf** called `[frontpage]`. Under this section add the graphs you want plotted on the frontpage with their associated options.
+
+- Similarly to the above, a plot can be added to any Belchertown page that supports `.inc` files (e.g. Records page, About page and the home page `index_hooks`)! For example let's work on the About page. To do this, add a new Chart Group section in **graphs.conf** called `[about]` and add one or more plot definitions there. Then open your `about.inc` file and at the top enter this: `<script type='text/javascript'>showChart("about");</script>`. Then within the content of your About page, you would place a line like this where you want the chart to appear: `<div id="**YOUR-CHART-ID**"></div>`. Replace `YOUR-CHART-ID` with the Chart ID name (or names) that you gave the chart under the `[about]` section in graphs.conf. Repeat this `<div>` for each custom chart you wish to display, changing the `id=` with your chart ID. An example can be seen at [https://belchertownweather.com/about/](https://belchertownweather.com/about/ "Belchertown Weather About page")
 
 <a name="help"></a>
 ## 8. What to do if you need help ##
